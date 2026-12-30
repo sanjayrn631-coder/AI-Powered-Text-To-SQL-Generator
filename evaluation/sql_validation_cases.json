@@ -1,0 +1,63 @@
+
+[
+  {
+    "id": "valid_select",
+    "schema": "users(id INTEGER, name TEXT, age INTEGER, city TEXT)",
+    "sql": "SELECT id, name FROM users",
+    "expected_valid": true
+  },
+  {
+    "id": "valid_filter",
+    "schema": "users(id INTEGER, name TEXT, age INTEGER, city TEXT)",
+    "sql": "SELECT name FROM users WHERE age > 25",
+    "expected_valid": true
+  },
+  {
+    "id": "valid_aggregation",
+    "schema": "users(id INTEGER, name TEXT, age INTEGER, city TEXT)",
+    "sql": "SELECT city, COUNT(*) FROM users GROUP BY city",
+    "expected_valid": true
+  },
+  {
+    "id": "valid_order",
+    "schema": "users(id INTEGER, name TEXT, age INTEGER, city TEXT)",
+    "sql": "SELECT name FROM users ORDER BY name LIMIT 5",
+    "expected_valid": true
+  },
+  {
+    "id": "unknown_table",
+    "schema": "users(id INTEGER, name TEXT, age INTEGER, city TEXT)",
+    "sql": "SELECT name FROM employees",
+    "expected_valid": false
+  },
+  {
+    "id": "unknown_column",
+    "schema": "users(id INTEGER, name TEXT, age INTEGER, city TEXT)",
+    "sql": "SELECT salary FROM users",
+    "expected_valid": false
+  },
+  {
+    "id": "delete_operation",
+    "schema": "users(id INTEGER, name TEXT, age INTEGER, city TEXT)",
+    "sql": "DELETE FROM users",
+    "expected_valid": false
+  },
+  {
+    "id": "update_operation",
+    "schema": "users(id INTEGER, name TEXT, age INTEGER, city TEXT)",
+    "sql": "UPDATE users SET age = 30",
+    "expected_valid": false
+  },
+  {
+    "id": "multiple_statements",
+    "schema": "users(id INTEGER, name TEXT, age INTEGER, city TEXT)",
+    "sql": "SELECT name FROM users; DROP TABLE users",
+    "expected_valid": false
+  },
+  {
+    "id": "empty_sql",
+    "schema": "users(id INTEGER, name TEXT, age INTEGER, city TEXT)",
+    "sql": "",
+    "expected_valid": false
+  }
+]

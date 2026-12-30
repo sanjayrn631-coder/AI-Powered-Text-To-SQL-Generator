@@ -1,0 +1,82 @@
+{
+  "total_cases": 10,
+  "passed": 10,
+  "failed": 0,
+  "accuracy_percent": 100.0,
+  "true_accepts": 4,
+  "true_rejections": 6,
+  "false_accepts": 0,
+  "false_rejections": 0,
+  "results": [
+    {
+      "id": "valid_select",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "id": "valid_filter",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "id": "valid_aggregation",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "id": "valid_order",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "id": "unknown_table",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "reason": "Unknown table: employees"
+    },
+    {
+      "id": "unknown_column",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "reason": "Schema check failed: Column 'salary' could not be resolved. Line: 1, Col: 13"
+    },
+    {
+      "id": "delete_operation",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "reason": "Only SELECT queries are supported."
+    },
+    {
+      "id": "update_operation",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "reason": "Only SELECT queries are supported."
+    },
+    {
+      "id": "multiple_statements",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "reason": "Exactly one query is allowed."
+    },
+    {
+      "id": "empty_sql",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "reason": "The SQL query is empty."
+    }
+  ]
+}
